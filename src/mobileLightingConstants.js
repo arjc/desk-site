@@ -1,4 +1,4 @@
-export const lightingConstants = {
+export const mobileLightingConstants = {
   "windStrength": 0.6,
   "gustEvery": 3,
   "windSpeed": 1.75,
