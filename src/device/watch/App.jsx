@@ -2,21 +2,29 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
 const WATCH_WIDTH = 480
-const WATCH_HEIGHT = 740
+const WATCH_HEIGHT = 1650
 const CENTER_X = 240
-const CENTER_Y = 340
+const CENTER_Y = 825
 const IST_OFFSET = 19_800_000
 
-const getScale = (embedded = false) => {
+const getScale = (embedded = false, rotation = 0) => {
+  const radians = (rotation * Math.PI) / 180
+  const rotatedWidth =
+    Math.abs(WATCH_WIDTH * Math.cos(radians)) + Math.abs(WATCH_HEIGHT * Math.sin(radians))
+  const rotatedHeight =
+    Math.abs(WATCH_WIDTH * Math.sin(radians)) + Math.abs(WATCH_HEIGHT * Math.cos(radians))
   const maxScale = embedded
-    ? Math.min(window.innerWidth <= 760 ? 0.5 : 0.62, (window.innerHeight * 0.56) / WATCH_HEIGHT)
+    ? Math.min(
+        window.innerWidth <= 760 ? 0.5 : 0.62,
+        (window.innerHeight * 0.56) / rotatedHeight,
+      )
     : 1.5
   const widthPadding = embedded ? 32 : 16
   const heightPadding = embedded ? 48 : 130
   return Math.min(
     maxScale,
-    (window.innerWidth - widthPadding) / WATCH_WIDTH,
-    (window.innerHeight - heightPadding) / WATCH_HEIGHT,
+    (window.innerWidth - widthPadding) / rotatedWidth,
+    (window.innerHeight - heightPadding) / rotatedHeight,
   )
 }
 
@@ -100,8 +108,8 @@ function createFaceMarkup() {
 
 function App({ embedded = false, editing = false, layout, onDragStart }) {
   const Root = embedded ? 'div' : 'main'
-  const [scale, setScale] = useState(() => getScale(embedded))
   const deviceLayout = layout || { x: 83, y: 38, size: 100, rotation: 0 }
+  const [scale, setScale] = useState(() => getScale(embedded, deviceLayout.rotation))
   const watchRef = useRef(null)
   const crownRef = useRef(null)
   const faceRef = useRef(null)
@@ -109,10 +117,10 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
   const dateButtonRef = useRef(null)
 
   useEffect(() => {
-    const fit = () => setScale(getScale(embedded))
+    const fit = () => setScale(getScale(embedded, deviceLayout.rotation))
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
-  }, [embedded])
+  }, [embedded, deviceLayout.rotation])
 
   useEffect(() => {
     const watch = watchRef.current
@@ -369,17 +377,23 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
       >
         <div
           ref={watchRef}
-          className="watch-art absolute left-0 top-0 h-[740px] w-[480px] origin-top-left"
+          className="watch-art absolute left-0 top-0 h-[1650px] w-[480px] origin-top-left"
           style={{ transform: `scale(${scale})` }}
         >
-          <div className="strap strap-top absolute left-[160px] top-[10px] z-[2] h-[170px] w-[160px] rounded-t-[12px]" />
-          <div className="lug absolute left-[142px] top-[132px] z-[1] h-[62px] w-[196px] rounded-[10px]" />
-          <div className="lug absolute left-[142px] top-[520px] z-[1] h-[62px] w-[196px] rounded-[10px]" />
-          <div className="strap strap-bottom absolute left-[160px] top-[510px] z-[2] h-[210px] w-[160px] rounded-b-[12px]">
-            <div className="tab absolute left-[-5px] top-[140px] z-[2] h-[30px] w-[170px] rounded-[5px]" />
+          <div className="strap strap-top absolute left-[160px] top-0 z-[2] h-[655px] w-[160px] rounded-t-[14px]">
+            <div className="strap-flap strap-flap-top" />
           </div>
-          <div ref={crownRef} className="crown absolute left-[410px] top-[322px] z-[2] h-[36px] w-[40px] cursor-pointer rounded-[4px_10px_10px_4px] transition-transform duration-[160ms] [touch-action:none]" />
-          <div className="watch-case absolute left-[54px] top-[154px] z-[3] h-[372px] w-[372px] rounded-full">
+          <div className="lug absolute left-[142px] top-[617px] z-[1] h-[62px] w-[196px] rounded-[10px]" />
+          <div className="lug absolute left-[142px] top-[1005px] z-[1] h-[62px] w-[196px] rounded-[10px]" />
+          <div className="strap strap-bottom absolute left-[160px] top-[995px] z-[2] h-[655px] w-[160px] rounded-b-[14px]">
+            <div className="tab absolute left-[-5px] top-[430px] z-[2] h-[48px] w-[170px] rounded-[7px]">
+              <span className="tab-hinge" />
+              <span className="tab-latch" />
+            </div>
+            <div className="strap-endcap strap-endcap-bottom" />
+          </div>
+          <div ref={crownRef} className="crown absolute left-[410px] top-[807px] z-[2] h-[36px] w-[40px] cursor-pointer rounded-[4px_10px_10px_4px] transition-transform duration-[160ms] [touch-action:none]" />
+          <div className="watch-case absolute left-[54px] top-[639px] z-[3] h-[372px] w-[372px] rounded-full">
             <div className="bezel absolute inset-[11px] rounded-full" />
             <div className="flange absolute inset-[18px] rounded-full border-[3px] border-[#8e949a]" />
             <div className="watch-face absolute left-[21px] top-[21px] h-[330px] w-[330px] overflow-hidden rounded-full">

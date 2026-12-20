@@ -1,4 +1,4 @@
-export const devMode = false
+export const devMode = true
 
 export const devicePositions = {
   "mpk": {
@@ -10,10 +10,10 @@ export const devicePositions = {
   },
   "watch": {
     "visible": true,
-    "x": 86.26821037549955,
-    "y": 48.6,
-    "size": 40,
-    "rotation": 27
+    "x": 74.47425595651087,
+    "y": 43.88907767238123,
+    "size": 65,
+    "rotation": 20
   },
   "businessCard": {
     "visible": true,

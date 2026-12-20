@@ -15,8 +15,11 @@
   border-radius: 16px;
   overflow: hidden;
   --lc: #ffffff27;
-  background: #0d0d0f;
-  box-shadow: 0 0 0 1px #000;
+  background: linear-gradient(145deg, #292a2e, #0d0d0f 46%, #191a1d);
+  box-shadow:
+    0 0 0 1px #050506,
+    inset 0 1px 0 #ffffff20,
+    inset 0 -2px 4px #000b;
   touch-action: none;
 }
 
@@ -38,17 +41,19 @@
   top: 0;
   width: 870px;
   height: 262px;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #34353a 0, #222327 4%, #18181b 60%, #111113);
-  box-shadow: inset 0 1px 0 #6a6b72;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.008) 0 1px, transparent 1px 3px),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.045), transparent 34%),
+    linear-gradient(180deg, #36373c 0, #242529 5%, #1a1b1e 58%, #131416);
+  box-shadow: inset 0 1px 0 #ffffff35, inset 0 -1px 0 #000a;
 }
 
 .rail {
   top: 0;
   width: 7px;
   height: 494px;
-  background: linear-gradient(90deg, #8d0a0c, #e3171b 30%, #c40f13 70%, #7c080a);
-  box-shadow: inset 0 1px 0 #ff7b7b88, inset 0 0 8px #0006;
+  background: linear-gradient(90deg, #760b0d, #b31418 24%, #a51014 68%, #68090b);
+  box-shadow: inset 0 1px 0 #ff777744, inset 0 0 5px #0008;
 }
 
 .rail:after {
@@ -63,17 +68,20 @@
   top: 256px;
   width: 802px;
   height: 238px;
-  background: #050506;
-  box-shadow: inset 0 8px 10px #000;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.009) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #080809, #111113 20%, #050506 80%);
+  box-shadow: inset 0 8px 12px #000, inset 0 1px 0 #ffffff15;
 }
 
 .lbl {
   position: absolute;
-  font: 600 7px Arial;
-  color: #c9c9cf;
+  font: 500 7px Arial;
+  color: #a7a7ac;
   letter-spacing: 0.4px;
   white-space: nowrap;
   text-align: center;
+  text-shadow: 0 1px 1px #000;
 }
 
 .L {
@@ -84,11 +92,17 @@
 }
 
 .btn {
-  border-radius: 1px;
-  background: linear-gradient(180deg, #55565a 0%, #232326 12%, #09090b 52%, #17171a 100%);
-  box-shadow: 0 3px 3px #000, inset 0 1px 0 #ffffff35, inset 0 -3px 5px #000b, 0 0 0 1px #050506;
-  color: #ff382e;
-  font: 700 7px / 1.15 Arial;
+  border-radius: 2px;
+  background:
+    linear-gradient(110deg, #ffffff12, transparent 42%),
+    linear-gradient(180deg, #55565a 0%, #2d2e32 16%, #111214 58%, #202124 100%);
+  box-shadow:
+    0 3px 4px #000b,
+    0 0 0 1px #050506,
+    inset 0 1px 0 #ffffff30,
+    inset 0 -2px 3px #000b;
+  color: #b13d36;
+  font: 600 7px / 1.15 Arial;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,7 +120,7 @@
   position: relative;
   z-index: 1;
   pointer-events: none;
-  color: #ff382e;
+  color: #b13d36;
 }
 
 .btn span::after {
@@ -119,37 +133,44 @@
 }
 
 .btn.d {
-  transform: translateY(2px);
-  background: linear-gradient(180deg, #303034 0%, #0a0a0c 52%, #161619 100%);
+  transform: translateY(1px);
+  background: linear-gradient(180deg, #252629 0%, #0a0a0c 58%, #17181a 100%);
   box-shadow: 0 1px 1px #000, inset 0 2px 5px #0009, 0 0 0 1px #050506;
 }
 
 .pad {
   width: 82px;
   height: 82px;
-  border-radius: 1px;
-  background: radial-gradient(circle at 50% 35%, #222226, #0b0b0d 80%);
-  box-shadow: 0 0 0 3px #060607, 0 0 0 4px #2a2a2e, inset 0 2px 6px #fff1, inset 0 -6px 10px #000, 0 3px 5px #000;
+  border-radius: 3px;
+  background:
+    linear-gradient(145deg, #ffffff0b, transparent 38%),
+    linear-gradient(180deg, #222327, #111214 34%, #09090b 76%, #17181a);
+  box-shadow:
+    0 0 0 2px #070708,
+    0 0 0 3px #303135,
+    0 3px 5px #000b,
+    inset 0 1px 1px #ffffff18,
+    inset 0 -4px 7px #000b;
   cursor: pointer;
   transition: transform 0.05s;
 }
 
 .pad.d {
   transform: scale(0.965);
-  box-shadow: 0 0 0 3px #060607, 0 0 0 4px #2a2a2e, inset 0 6px 12px #000;
+  box-shadow: 0 0 0 2px #060607, 0 0 0 3px #2a2a2e, inset 0 5px 10px #000;
   border: 2px solid var(--pad-color, var(--lc));
 
 }
 
 .pad .rim {
-  inset: .5px;
-  border-radius: 1px;
+  inset: 1px;
+  border-radius: 2px;
   /* box-shadow: 0 0 9px var(--pad-color, var(--lc)), inset 0 0 8px var(--pad-color, var(--lc)); */
 }
 
 .pad .fill {
-  inset: 4px;
-  border-radius: 7px;
+  inset: 5px;
+  border-radius: 4px;
   background: radial-gradient(circle, var(--lc), transparent 85%);
   mix-blend-mode: screen;
 }
@@ -158,8 +179,13 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: radial-gradient(circle, #000 60%, #0a0a0c);
-  box-shadow: 0 5px 7px #000, 0 0 0 2px #060607, inset 0 0 0 1px #333;
+  background: radial-gradient(circle at 35% 28%, #222327, #09090b 68%);
+  box-shadow:
+    0 4px 6px #000b,
+    0 0 0 2px #060607,
+    0 0 0 3px #34353a,
+    inset 0 1px 0 #ffffff20,
+    inset 0 -2px 4px #000b;
   cursor: ns-resize;
   touch-action: none;
 }
@@ -174,28 +200,29 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: repeating-conic-gradient(#08080a 0 6deg, #2a2a2e 6deg 12deg);
-  box-shadow: inset 0 0 0 1px #000;
+  background: repeating-conic-gradient(#101114 0 6deg, #28292d 6deg 12deg);
+  box-shadow: inset 0 0 0 1px #050506, inset 0 1px 1px #ffffff18;
 }
 
 .kc {
   position: absolute;
   inset: 6px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 30%, #4a4a50, #1b1b1e 55%, #0c0c0e);
-  box-shadow: 0 0 0 1px #000, inset 0 1px 2px #fff4;
+  background:
+    radial-gradient(ellipse at 35% 20%, #4a4b50 0, #292a2e 30%, #151619 70%, #0a0a0c);
+  box-shadow: 0 0 0 1px #050506, inset 0 1px 2px #ffffff30, inset 0 -2px 3px #000a;
 }
 
 .ki {
   position: absolute;
   left: 50%;
-  top: 5px;
-  width: 3px;
-  height: 13px;
-  margin-left: -1.5px;
+  top: 4px;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
   border-radius: 2px;
-  background: #f4f4f4;
-  box-shadow: 0 0 2px #fff6;
+  background: linear-gradient(90deg, #85868a, #e0e1e3 48%, #737479);
+  box-shadow: 0 0 1px #fff8, 0 1px 1px #000;
 }
 
 .kt {
@@ -242,8 +269,13 @@
   height: 40px;
   border-radius: 50%;
   cursor: grab;
-  background: radial-gradient(circle at 38% 30%, #7e231b, #6e0b0d 40%, #ab161b 85%);
-  box-shadow: inset 0 -5px 8px #5006, inset 0 2px 3px #fffa, 0 2px 3px #0008;
+  background:
+    radial-gradient(ellipse at 35% 20%, #a2473c, #76211c 37%, #5d1112 78%, #8a171b);
+  box-shadow:
+    inset 0 1px 2px #ffffff65,
+    inset 0 -5px 8px #3009,
+    0 2px 3px #000a,
+    0 0 0 1px #310709;
   touch-action: none;
 }
 
@@ -294,8 +326,15 @@
   width: 52px;
   border-radius: 0 0 7px 7px;
   transform-origin: 50% 0;
-  background: linear-gradient(90deg, #bdbdb6 0, #f6f6f0 5%, #fff 50%, #f0f0ea 95%, #a9a9a2);
-  box-shadow: inset 0 -12px 14px rgba(0, 0, 0, 0.2), 0 4px 0 #77776f, 0 7px 6px #000c;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 9%, rgba(255, 255, 255, 0.62) 49%, transparent 88%, rgba(0, 0, 0, 0.18)),
+    linear-gradient(180deg, #d2d2cb 0, #f5f5ef 8%, #fff 43%, #f2f2ec 82%, #c8c8c1);
+  box-shadow:
+    inset 0 -10px 12px rgba(0, 0, 0, 0.16),
+    inset 1px 0 0 #ffffff90,
+    inset -1px 0 0 #99999180,
+    0 3px 0 #6e6e68,
+    0 6px 6px #000b;
   cursor: pointer;
 }
 
@@ -312,8 +351,14 @@
   width: 30px;
   border-radius: 0 0 4px 4px;
   transform-origin: 50% 0;
-  background: linear-gradient(90deg, #222, #4a4a4e 14%, #161618 45%, #08080a 85%, #2a2a2d);
-  box-shadow: inset 0 -9px 7px #fff1, inset 0 0 0 1px #000, 0 6px 6px #000b, 2px 0 3px #0008;
+  background:
+    linear-gradient(90deg, #101113, #414247 13%, #1a1b1e 43%, #0a0a0c 84%, #303136);
+  box-shadow:
+    inset 1px 0 0 #ffffff30,
+    inset -1px 0 0 #000,
+    inset 0 -8px 7px #ffffff0c,
+    0 5px 5px #000b,
+    2px 0 3px #0008;
   cursor: pointer;
 }
 

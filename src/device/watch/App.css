@@ -1,5 +1,7 @@
 .watch-art {
-  filter: drop-shadow(0 26px 20px rgba(0, 0, 0, 0.65));
+  filter:
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 24px 20px rgba(0, 0, 0, 0.58));
 }
 
 .strap {
@@ -18,6 +20,77 @@
     inset 3px 0 0 #2a2b2f,
     inset -3px 0 0 #2a2b2f,
     inset 0 0 0 1px #000;
+}
+
+.strap-flap {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  width: 136px;
+  height: 58px;
+  border: 1px solid #08090b;
+  border-radius: 7px 7px 13px 13px;
+  background:
+    linear-gradient(90deg, #090a0c, #60636a 8%, #242529 19%, #36383d 50%, #18191c 82%, #5b5e65 94%, #0c0d0f),
+    linear-gradient(180deg, #55575d, #111214 65%, #292a2e);
+  box-shadow:
+    0 3px 5px #000b,
+    inset 0 1px 0 #ffffff60,
+    inset 0 -2px 3px #000b;
+}
+
+.strap-flap::before {
+  position: absolute;
+  inset: 4px 9px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px 4px 10px 10px;
+  box-shadow: inset 0 -1px 2px #0009;
+  content: '';
+}
+
+.strap-flap::after {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%);
+  border: 1px solid #242529;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c3c5c8, #55585e 55%, #1a1b1e);
+  box-shadow: 0 1px 2px #000b;
+  content: '';
+}
+
+.strap-endcap {
+  position: absolute;
+  z-index: 2;
+  right: 4px;
+  bottom: 0;
+  left: 4px;
+  height: 24px;
+  border: 1px solid #08090a;
+  background: linear-gradient(90deg, #111214, #666970 9%, #27282c 22%, #44464b 50%, #202125 78%, #62656b 92%, #111214);
+  box-shadow:
+    0 2px 4px #000a,
+    inset 0 1px 0 #ffffff5c,
+    inset 0 -2px 2px #000a;
+}
+
+.strap-endcap-bottom {
+  border-radius: 4px 4px 11px 11px;
+}
+
+.strap-endcap-bottom::after {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  left: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 1px #0008;
+  content: '';
 }
 
 .strap-top::after {
@@ -49,37 +122,97 @@
 }
 
 .tab {
-  background: linear-gradient(180deg, #5a5d64, #1a1b1f 25%, #09090b 70%, #2c2e33);
-  box-shadow: 0 3px 5px #000c, inset 0 1px 0 #ffffff55, inset 0 -1px 0 #000;
+  border: 1px solid #07080a;
+  background: linear-gradient(90deg, #0d0e10, #5f6268 7%, #1d1e22 18%, #414349 50%, #17181b 82%, #5b5e65 94%, #0d0e10);
+  box-shadow:
+    0 4px 7px #000c,
+    inset 0 1px 0 #ffffff5c,
+    inset 0 -2px 3px #000b;
+}
+
+.tab::before {
+  position: absolute;
+  inset: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #202125, #51545a 45%, #28292d);
+  box-shadow: inset 0 -2px 3px #0008;
+  content: '';
+}
+
+.tab-hinge {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  bottom: 5px;
+  left: 8px;
+  width: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #101113, #888b91 45%, #232428);
+  box-shadow: 1px 0 2px #000a;
+}
+
+.tab-latch {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  right: 15px;
+  width: 20px;
+  height: 28px;
+  border: 1px solid #191a1d;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #18191c, #999ca1 35%, #4a4c52 70%, #17181b);
+  box-shadow: 0 1px 2px #000b, inset 0 1px 0 #ffffff70;
 }
 
 .watch-case {
   background: conic-gradient(
     from 200deg,
     #15161a,
-    #585b63,
+    #4a4c52,
     #1a1b1f 16%,
     #0c0c0e 34%,
-    #42444b 52%,
+    #393b41 52%,
     #101113 68%,
-    #666971 84%,
+    #55575e 84%,
     #15161a
   );
   box-shadow:
     inset 0 0 0 2px #000,
-    inset 0 3px 4px #ffffff44,
-    inset 0 -4px 6px #0008,
-    0 4px 8px #000a;
+    inset 0 2px 3px #ffffff35,
+    inset 0 -5px 7px #000a,
+    0 3px 4px #000b,
+    0 7px 10px #0008;
+}
+
+.watch-case::after {
+  position: absolute;
+  z-index: 4;
+  inset: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.62);
+  content: '';
+  pointer-events: none;
 }
 
 .bezel {
-  background: conic-gradient(from 20deg, #050506, #2b2c31, #070708 25%, #1d1e22 50%, #060607 75%, #2b2c31);
-  box-shadow: inset 0 3px 6px #000, 0 1px 0 #ffffff1c;
+  background:
+    radial-gradient(circle at 36% 22%, rgba(255, 255, 255, 0.08), transparent 44%),
+    conic-gradient(from 20deg, #050506, #25262a, #070708 25%, #191a1d 50%, #060607 75%, #25262a);
+  box-shadow:
+    inset 0 3px 6px #000,
+    inset 0 -1px 0 #ffffff12,
+    0 1px 0 #ffffff1c,
+    0 2px 3px #0008;
 }
 
 .flange {
-  background: #061a15;
-  box-shadow: 0 0 0 1px #000, inset 0 0 5px #000;
+  background: linear-gradient(145deg, #0d2b23, #041711 52%, #0b251d);
+  box-shadow:
+    0 0 0 1px #000,
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 4px #000b;
 }
 
 .watch-face {
@@ -114,20 +247,23 @@
 
 .dial-disc {
   inset: 12%;
+  width: auto;
+  height: auto;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 38% 70%, rgba(60, 230, 190, 0.38), transparent 55%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 38% 70%, rgba(60, 200, 170, 0.24), transparent 55%),
     repeating-conic-gradient(rgba(255, 255, 255, 0.05) 0 0.6deg, rgba(0, 0, 0, 0.07) 0.6deg 1.4deg),
     conic-gradient(
       from 20deg,
-      #0b6a56,
-      #1ba283 10%,
-      #0e7360 22%,
+      #0b5b4b,
+      #167d67 10%,
+      #0e6655 22%,
       #07463a 38%,
       #0c6552 54%,
-      #20a888 68%,
-      #0b5b49 82%,
-      #0b6a56
+      #18826b 68%,
+      #0b5143 82%,
+      #0b5b4b
     );
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35), 0 0 14px rgba(0, 0, 0, 0.45);
 }
@@ -140,9 +276,11 @@
   border-radius: 50%;
   pointer-events: none;
   background:
-    linear-gradient(130deg, rgba(255, 255, 255, 0.22) 0, rgba(255, 255, 255, 0.05) 28%, transparent 44%),
-    radial-gradient(circle at 72% 82%, rgba(255, 255, 255, 0.07), transparent 45%);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
+    linear-gradient(130deg, rgba(255, 255, 255, 0.15) 0, rgba(255, 255, 255, 0.035) 24%, transparent 42%),
+    radial-gradient(ellipse at 74% 84%, rgba(255, 255, 255, 0.045), transparent 47%);
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
 }
 
 .pusher-position {
