@@ -1,0 +1,374 @@
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#unit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 870px;
+  height: 494px;
+  transform-origin: 0 0;
+  border-radius: 16px;
+  overflow: hidden;
+  --lc: #ffffff27;
+  background: #0d0d0f;
+  box-shadow: 0 0 0 1px #000;
+  touch-action: none;
+}
+
+#wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 870px;
+  height: 494px;
+  filter: drop-shadow(0 30px 28px rgba(0, 0, 0, 0.7));
+}
+
+.a {
+  position: absolute;
+}
+
+.panel {
+  left: 0;
+  top: 0;
+  width: 870px;
+  height: 262px;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #34353a 0, #222327 4%, #18181b 60%, #111113);
+  box-shadow: inset 0 1px 0 #6a6b72;
+}
+
+.rail {
+  top: 0;
+  width: 7px;
+  height: 494px;
+  background: linear-gradient(90deg, #8d0a0c, #e3171b 30%, #c40f13 70%, #7c080a);
+  box-shadow: inset 0 1px 0 #ff7b7b88, inset 0 0 8px #0006;
+}
+
+.rail:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 20%);
+}
+
+.bed {
+  left: 34px;
+  top: 256px;
+  width: 802px;
+  height: 238px;
+  background: #050506;
+  box-shadow: inset 0 8px 10px #000;
+}
+
+.lbl {
+  position: absolute;
+  font: 600 7px Arial;
+  color: #c9c9cf;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.L {
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--p, 0);
+}
+
+.btn {
+  border-radius: 1px;
+  background: linear-gradient(180deg, #55565a 0%, #232326 12%, #09090b 52%, #17171a 100%);
+  box-shadow: 0 3px 3px #000, inset 0 1px 0 #ffffff35, inset 0 -3px 5px #000b, 0 0 0 1px #050506;
+  color: #ff382e;
+  font: 700 7px / 1.15 Arial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.05s;
+}
+
+.btn .L {
+  background: transparent;
+  box-shadow: none;
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  color: #ff382e;
+}
+
+.btn span::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  opacity: var(--glow-opacity, 0);
+  text-shadow: 0 0 2px rgb(255 56 46 / 0.9), 0 0 5px rgb(255 42 26 / 0.65);
+}
+
+.btn.d {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #303034 0%, #0a0a0c 52%, #161619 100%);
+  box-shadow: 0 1px 1px #000, inset 0 2px 5px #0009, 0 0 0 1px #050506;
+}
+
+.pad {
+  width: 82px;
+  height: 82px;
+  border-radius: 1px;
+  background: radial-gradient(circle at 50% 35%, #222226, #0b0b0d 80%);
+  box-shadow: 0 0 0 3px #060607, 0 0 0 4px #2a2a2e, inset 0 2px 6px #fff1, inset 0 -6px 10px #000, 0 3px 5px #000;
+  cursor: pointer;
+  transition: transform 0.05s;
+}
+
+.pad.d {
+  transform: scale(0.965);
+  box-shadow: 0 0 0 3px #060607, 0 0 0 4px #2a2a2e, inset 0 6px 12px #000;
+  border: 2px solid var(--pad-color, var(--lc));
+
+}
+
+.pad .rim {
+  inset: .5px;
+  border-radius: 1px;
+  /* box-shadow: 0 0 9px var(--pad-color, var(--lc)), inset 0 0 8px var(--pad-color, var(--lc)); */
+}
+
+.pad .fill {
+  inset: 4px;
+  border-radius: 7px;
+  background: radial-gradient(circle, var(--lc), transparent 85%);
+  mix-blend-mode: screen;
+}
+
+.kn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 60%, #0a0a0c);
+  box-shadow: 0 5px 7px #000, 0 0 0 2px #060607, inset 0 0 0 1px #333;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.kr {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+}
+
+.kg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#08080a 0 6deg, #2a2a2e 6deg 12deg);
+  box-shadow: inset 0 0 0 1px #000;
+}
+
+.kc {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #4a4a50, #1b1b1e 55%, #0c0c0e);
+  box-shadow: 0 0 0 1px #000, inset 0 1px 2px #fff4;
+}
+
+.ki {
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 3px;
+  height: 13px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #f4f4f4;
+  box-shadow: 0 0 2px #fff6;
+}
+
+.kt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #aaa;
+}
+
+.jw {
+  left: 50px;
+  top: 80px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #050506 40%, #16161a 70%, #2a2a2f);
+  box-shadow: inset 0 3px 10px #000, 0 0 0 2px #0a0a0b, 0 0 0 3px #3a3a40, 0 1px 0 4px #ffffff18;
+}
+
+.jw .L {
+  inset: 2px;
+  border: 2px solid var(--lc);
+  box-shadow: 0 0 12px var(--lc), inset 0 0 12px var(--lc);
+}
+
+.jsh {
+  left: 30px;
+  top: 30px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #000;
+  filter: blur(5px);
+  opacity: 0.8;
+}
+
+.jc {
+  left: 2px;
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: grab;
+  background: radial-gradient(circle at 38% 30%, #7e231b, #6e0b0d 40%, #ab161b 85%);
+  box-shadow: inset 0 -5px 8px #5006, inset 0 2px 3px #fffa, 0 2px 3px #0008;
+  touch-action: none;
+}
+
+.jc:before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 10% 30%, rgb(255, 0, 0), transparent 60%);
+}
+
+.oled {
+  left: 506px;
+  top: 36px;
+  width: 158px;
+  height: 62px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1b1c20, #0a0a0c);
+  box-shadow: inset 0 0 0 1px #3c3d44, 0 1px 0 #ffffff22, inset 0 2px 5px #000;
+}
+
+.oled canvas {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 142px;
+  height: 44px;
+  background: #02060a;
+  filter: drop-shadow(0 0 3px #7ab4ff77);
+}
+
+.oled:after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 142px;
+  height: 44px;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 2px),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.1), transparent 35%);
+}
+
+.wk {
+  position: absolute;
+  top: 262px;
+  height: 226px;
+  width: 52px;
+  border-radius: 0 0 7px 7px;
+  transform-origin: 50% 0;
+  background: linear-gradient(90deg, #bdbdb6 0, #f6f6f0 5%, #fff 50%, #f0f0ea 95%, #a9a9a2);
+  box-shadow: inset 0 -12px 14px rgba(0, 0, 0, 0.2), 0 4px 0 #77776f, 0 7px 6px #000c;
+  cursor: pointer;
+}
+
+.wk.on {
+  background: linear-gradient(90deg, #a9a9a2, #dcdcd4 8%, #e8e8e0 50%, #d2d2ca 92%, #908f88);
+  transform: perspective(600px) rotateX(-1.6deg);
+  box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.3), 0 1px 0 #66665f, 0 3px 3px #000c;
+}
+
+.bk {
+  position: absolute;
+  top: 262px;
+  height: 136px;
+  width: 30px;
+  border-radius: 0 0 4px 4px;
+  transform-origin: 50% 0;
+  background: linear-gradient(90deg, #222, #4a4a4e 14%, #161618 45%, #08080a 85%, #2a2a2d);
+  box-shadow: inset 0 -9px 7px #fff1, inset 0 0 0 1px #000, 0 6px 6px #000b, 2px 0 3px #0008;
+  cursor: pointer;
+}
+
+.bk:after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 0;
+  height: 78%;
+  background: linear-gradient(180deg, #ffffff22, transparent);
+  border-radius: 0 0 3px 3px;
+}
+
+.bk.on {
+  transform: perspective(600px) rotateX(-1.4deg);
+  height: 132px;
+  box-shadow: inset 0 -5px 7px #fff0, inset 0 0 0 1px #000, 0 2px 3px #000b;
+  filter: brightness(0.8);
+}
+
+.logo {
+  color: #f1f1f4;
+}
+
+#hint {
+  position: absolute;
+  left: 50%;
+  margin-top: 0;
+  transform: translateX(-50%);
+  color: var(--hint);
+  font: 13px / 1.55 Arial, sans-serif;
+}
+
+:fullscreen #hint {
+  display: none;
+}
+
+.watermark {
+  position: fixed;
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 10;
+  padding: 6px 9px;
+  border: 1px solid #ffffff30;
+  border-radius: 4px;
+  background: #08090acc;
+  color: #d3d5da;
+  font: 600 12px / 1 Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.watermark:hover,
+.watermark:focus-visible {
+  opacity: 1;
+}
