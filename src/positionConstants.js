@@ -1,4 +1,6 @@
-export const devMode = true
+export const devMode
+//  = true
+ = false
 
 export const devicePositions = {
   "mpk": {

@@ -53,7 +53,10 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
       const height = rotated ? 870 : 494
       const maxScale = embedded ? 0.68 : 1.6
       const padding = embedded ? 48 : 24
-      scale = Math.min(maxScale, (innerWidth - padding) / width, (innerHeight - padding) / height)
+      const mobileProfile = embedded && matchMedia('(max-width: 760px)').matches
+      scale = embedded && !mobileProfile
+        ? maxScale
+        : Math.min(maxScale, (innerWidth - padding) / width, (innerHeight - padding) / height)
       wrap.style.left = '50%'
       wrap.style.top = '50%'
       wrap.style.transform = rotated

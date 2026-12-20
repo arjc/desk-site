@@ -6,8 +6,11 @@ const WATCH_HEIGHT = 1650
 const CENTER_X = 240
 const CENTER_Y = 825
 const IST_OFFSET = 19_800_000
+const DESKTOP_EMBEDDED_SCALE = 0.24
 
 const getScale = (embedded = false, rotation = 0) => {
+  if (embedded && window.innerWidth > 760) return DESKTOP_EMBEDDED_SCALE
+
   const radians = (rotation * Math.PI) / 180
   const rotatedWidth =
     Math.abs(WATCH_WIDTH * Math.cos(radians)) + Math.abs(WATCH_HEIGHT * Math.sin(radians))
