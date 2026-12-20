@@ -52,12 +52,28 @@
 }
 
 body {
+  --component-brightness: 1;
   margin: 0;
-  min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg) url('./assets/bg.png') center / cover no-repeat fixed;
 }
 
+body[data-night='true'] {
+  --component-brightness: 0.5;
+  background-image: url('./assets/bgnight.png');
+}
+
+#root,
+#root * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 #root {
+  position: relative;
+  isolation: isolate;
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;

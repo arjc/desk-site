@@ -46,9 +46,9 @@ function Instrument({ layout, editing = false, onDragStart }) {
       style={
         layout
           ? {
-              left: `${layout.x}%`,
-              top: `${layout.y}%`,
-              transform: `translate(-50%, -50%) rotate(${layout.rotation}deg) scale(${layout.size / 100})`,
+              left: `${layout.x}px`,
+              top: `${layout.y}px`,
+              transform: `translate(-50%, -50%) rotate(${layout.rotation}deg) scale(${layout.size / 870})`,
               transformOrigin: 'center center',
               pointerEvents: editing ? 'none' : 'auto',
             }

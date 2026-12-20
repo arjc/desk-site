@@ -15,9 +15,9 @@ function BusinessCard({ layout, editing = false, onDragStart }) {
     <div
       className="business-card-layer"
       style={{
-        left: `${layout.x}%`,
-        top: `${layout.y}%`,
-        transform: `translate(-50%, -50%) rotate(${layout.rotation}deg) scale(${layout.size / 100})`,
+        left: `${layout.x}px`,
+        top: `${layout.y}px`,
+        transform: `translate(-50%, -50%) rotate(${layout.rotation}deg) scale(${layout.size / 360})`,
       }}
     >
       {editing && (

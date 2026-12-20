@@ -6,24 +6,18 @@ const WATCH_HEIGHT = 1650
 const CENTER_X = 240
 const CENTER_Y = 825
 const IST_OFFSET = 19_800_000
-const DESKTOP_EMBEDDED_SCALE = 0.24
 
 const getScale = (embedded = false, rotation = 0) => {
-  if (embedded && window.innerWidth > 760) return DESKTOP_EMBEDDED_SCALE
+  if (embedded) return 1
 
   const radians = (rotation * Math.PI) / 180
   const rotatedWidth =
     Math.abs(WATCH_WIDTH * Math.cos(radians)) + Math.abs(WATCH_HEIGHT * Math.sin(radians))
   const rotatedHeight =
     Math.abs(WATCH_WIDTH * Math.sin(radians)) + Math.abs(WATCH_HEIGHT * Math.cos(radians))
-  const maxScale = embedded
-    ? Math.min(
-        window.innerWidth <= 760 ? 0.5 : 0.62,
-        (window.innerHeight * 0.56) / rotatedHeight,
-      )
-    : 1.5
-  const widthPadding = embedded ? 32 : 16
-  const heightPadding = embedded ? 48 : 130
+  const maxScale = 1.5
+  const widthPadding = 16
+  const heightPadding = 130
   return Math.min(
     maxScale,
     (window.innerWidth - widthPadding) / rotatedWidth,
@@ -352,15 +346,15 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
 
   return (
     <Root
-      className={`flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-watch font-[Arial,Helvetica,sans-serif] select-none${embedded ? ' watch-overlay' : ''}${editing ? ' is-editing' : ''}`}
+      className={`flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-hidden bg-watch font-[Arial,Helvetica,sans-serif] select-none${embedded ? ' watch-overlay' : ''}${editing ? ' is-editing' : ''}`}
       style={
         embedded
           ? {
               position: 'absolute',
-              left: `${deviceLayout.x}%`,
-              top: `${deviceLayout.y}%`,
+              left: `${deviceLayout.x}px`,
+              top: `${deviceLayout.y}px`,
               right: 'auto',
-              transform: `translate(-50%, -50%) rotate(${deviceLayout.rotation}deg) scale(${deviceLayout.size / 100})`,
+              transform: `translate(-50%, -50%) rotate(${deviceLayout.rotation}deg) scale(${deviceLayout.size / WATCH_WIDTH})`,
               transformOrigin: 'center center',
               overflow: 'visible',
               width: `${WATCH_WIDTH * scale}px`,

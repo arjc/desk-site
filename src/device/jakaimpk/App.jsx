@@ -14,7 +14,6 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
     let active = true
     let animationFrame
     let scale = 1
-    let fullscreenRequested = false
     const timeouts = new Set()
     const intervals = new Set()
 
@@ -51,12 +50,9 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
         !embedded && matchMedia('(pointer: coarse) and (orientation: portrait)').matches
       const width = rotated ? 494 : 870
       const height = rotated ? 870 : 494
-      const maxScale = embedded ? 0.68 : 1.6
-      const padding = embedded ? 48 : 24
-      const mobileProfile = embedded && matchMedia('(max-width: 760px)').matches
-      scale = embedded && !mobileProfile
-        ? maxScale
-        : Math.min(maxScale, (innerWidth - padding) / width, (innerHeight - padding) / height)
+      scale = embedded
+        ? 1
+        : Math.min(1.6, (innerWidth - 24) / width, (innerHeight - 24) / height)
       wrap.style.left = '50%'
       wrap.style.top = '50%'
       wrap.style.transform = rotated
@@ -70,28 +66,6 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
     listen(window, 'resize', resize)
     if (screen.orientation) listen(screen.orientation, 'change', resize)
     resize()
-
-    const requestMobileFullscreen = () => {
-      if (!matchMedia('(pointer: coarse)').matches || document.fullscreenElement || fullscreenRequested) return
-      const requestFullscreen = document.documentElement.requestFullscreen
-      if (!requestFullscreen) return
-      fullscreenRequested = true
-      requestFullscreen.call(document.documentElement).then(() => {
-        const orientation = screen.orientation
-        if (orientation?.lock) {
-          orientation.lock('landscape').catch((error) => {
-            console.warn('Unable to lock screen orientation:', error)
-          })
-        }
-      }).catch((error) => {
-        fullscreenRequested = false
-        console.warn('Unable to enter fullscreen:', error)
-      })
-    }
-    listen(document, 'fullscreenchange', () => {
-      fullscreenRequested = Boolean(document.fullscreenElement)
-      resize()
-    })
 
     const leds = []
     const initializeLed = (element) => {
@@ -447,7 +421,6 @@ function App({ embedded = false, editing = false, layout, onDragStart }) {
       return Math.round(Math.min(127, Math.max(30, 35 + ((y - rect.top) / rect.height) * 100)))
     }
     listen(document, 'pointerdown', (event) => {
-      requestMobileFullscreen()
       initAudio()
       audio.resume()
       const key = keyAt(event.clientX, event.clientY)

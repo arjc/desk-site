@@ -2,26 +2,27 @@ export const devMode
 //  = true
  = false
 
+// x/y are fixed CSS pixels; size is the unrotated rendered width in CSS pixels.
 export const devicePositions = {
   "mpk": {
     "visible": true,
-    "x": 21.539959055492336,
-    "y": 26.4,
-    "size": 70,
+    "x": 242.54,
+    "y": 202.752,
+    "size": 414.12,
     "rotation": -9
   },
   "watch": {
     "visible": true,
-    "x": 74.47425595651087,
-    "y": 43.88907767238123,
-    "size": 65,
+    "x": 838.58,
+    "y": 337.068,
+    "size": 74.88,
     "rotation": 20
   },
   "businessCard": {
     "visible": true,
-    "x": 59.388988650713245,
-    "y": 42.02569611076508,
-    "size": 62,
+    "x": 668.72,
+    "y": 322.757,
+    "size": 223.2,
     "rotation": 8
   }
 }
