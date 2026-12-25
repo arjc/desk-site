@@ -417,3 +417,9 @@
 .watermark:focus-visible {
   opacity: 1;
 }
+
+body[data-profile='mobile'] .watermark {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}

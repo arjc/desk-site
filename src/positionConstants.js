@@ -1,8 +1,6 @@
-export const devMode
-//  = true
- = false
+// x/y and size are measured in the 1126x768 desktop scene canvas.
+export const devMode = true
 
-// x/y are fixed CSS pixels; size is the unrotated rendered width in CSS pixels.
 export const devicePositions = {
   "mpk": {
     "visible": true,

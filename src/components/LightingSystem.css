@@ -1,11 +1,22 @@
 .lighting-canvas {
-  mix-blend-mode: hard-light;
   position: fixed;
   z-index: 2;
   inset: 0;
+  mix-blend-mode: hard-light;
+  pointer-events: none;
   width: 100vw;
   height: 100svh;
-  pointer-events: none;
+}
+
+.lighting-canvas--mobile {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 100svh;
+  height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .lighting-panel {

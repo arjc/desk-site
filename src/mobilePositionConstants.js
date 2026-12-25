@@ -1,24 +1,24 @@
-// x/y are fixed CSS pixels; size is the unrotated rendered width in CSS pixels.
+// x/y and size are measured in the 390x844 mobile scene canvas.
 export const mobileDevicePositions = {
   "mpk": {
     "visible": true,
-    "x": 378.3,
-    "y": 410.184,
-    "size": 509.58,
-    "rotation": 89
+    "x": 200,
+    "y": 627,
+    "size": 311,
+    "rotation": 95
   },
   "watch": {
     "visible": true,
-    "x": 46.41,
-    "y": 358.7,
-    "size": 148.039,
-    "rotation": -19
+    "x": 125,
+    "y": 290,
+    "size": 58,
+    "rotation": 33
   },
   "businessCard": {
     "visible": true,
-    "x": 108.81,
-    "y": 550.288,
-    "size": 237.6,
-    "rotation": -3
+    "x": 179,
+    "y": 172,
+    "size": 129,
+    "rotation": -7
   }
 }

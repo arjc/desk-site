@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { copyTextToClipboard } from '../copyTextToClipboard.js'
 import { lightingConstants, lightingDevMode } from '../lightingConstants.js'
 import { mobileLightingConstants } from '../mobileLightingConstants.js'
+import { getSmallViewportHeight } from '../smallViewport.js'
+import { windState } from '../windState.js'
 import './LightingSystem.css'
 
 const LIGHTING_PROFILES = {
@@ -273,8 +275,10 @@ function LightingSystem({ isNight, onToggleNight, profile }) {
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = Math.round(window.innerWidth * ratio)
-      canvas.height = Math.round(window.innerHeight * ratio)
+      const width = profile === 'mobile' ? getSmallViewportHeight() : window.innerWidth
+      const height = profile === 'mobile' ? window.innerWidth : getSmallViewportHeight()
+      canvas.width = Math.round(width * ratio)
+      canvas.height = Math.round(height * ratio)
       gl.viewport(0, 0, canvas.width, canvas.height)
     }
     window.addEventListener('resize', resize)
@@ -300,6 +304,10 @@ function LightingSystem({ isNight, onToggleNight, profile }) {
       const wind = Math.max(-1.4, Math.min(1.4, windPosition))
         + 0.04 * Math.sin(time * 0.7) * settingsRef.current.windStrength
       const values = settingsRef.current
+
+      windState.value = wind
+      windState.strength = values.windStrength
+      windState.stamp = now
 
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform2f(uniforms.R, canvas.width, canvas.height)
@@ -351,7 +359,7 @@ function LightingSystem({ isNight, onToggleNight, profile }) {
       gl.deleteShader(vertexShader)
       gl.deleteShader(fragmentShader)
     }
-  }, [])
+  }, [profile])
 
   const updateSetting = (key, value) => {
     setSettingsByProfile((current) => {
@@ -384,7 +392,7 @@ function LightingSystem({ isNight, onToggleNight, profile }) {
     const panel = panelRef.current
     setPanelPosition({
       left: Math.max(0, Math.min(window.innerWidth - panel.offsetWidth, drag.left + dx)),
-      top: Math.max(0, Math.min(window.innerHeight - 40, drag.top + dy)),
+      top: Math.max(0, Math.min(getSmallViewportHeight() - 40, drag.top + dy)),
     })
   }
 
@@ -411,108 +419,114 @@ function LightingSystem({ isNight, onToggleNight, profile }) {
     }
   }
 
-  // Rendered into <body> so the blend mode sees the real page (body background + app)
-  // instead of an empty backdrop inside a #root stacking context.
-  return createPortal(
+  const lightingCanvas = (
+    <canvas
+      ref={canvasRef}
+      className={`lighting-canvas${profile === 'mobile' ? ' lighting-canvas--mobile' : ''}`}
+      aria-hidden="true"
+    />
+  )
+
+  return (
     <>
-      <canvas ref={canvasRef} className="lighting-canvas" aria-hidden="true" />
-      {lightingDevMode && (
-      <aside
-        ref={panelRef}
-        className={`lighting-panel${collapsed ? ' is-collapsed' : ''}`}
-        style={panelPosition || undefined}
-        aria-label="Blinds and lighting controls"
-      >
-        <div className="lighting-panel__header">
-          <div
-            className="lighting-panel__drag"
-            onPointerDown={startPanelDrag}
-            onPointerMove={movePanel}
-            onPointerUp={() => { dragRef.current = null }}
-            onPointerCancel={() => { dragRef.current = null }}
-          >
-            <span aria-hidden="true">☀</span> Blinds &amp; Wind
-          </div>
-          <button
-            type="button"
-            className="lighting-panel__icon-button"
-            aria-label={collapsed ? 'Expand lighting controls' : 'Collapse lighting controls'}
-            aria-expanded={!collapsed}
-            onClick={() => setCollapsed((value) => !value)}
-          >
-            {collapsed ? '+' : '−'}
-          </button>
-          <button
-            type="button"
-            className="lighting-panel__night"
-            aria-pressed={isNight}
-            onClick={onToggleNight}
-          >
-            {isNight ? 'Day' : 'Night'}
-          </button>
-        </div>
-
-        {!collapsed && (
-          <div className="lighting-panel__body">
-            {GROUPS.map(({ title, settings: controls }) => (
-              <section className="lighting-panel__group" key={title}>
-                <h2>{title}</h2>
-                {controls.map(([key, label, min, max, step]) => (
-                  <label className="lighting-control" key={key}>
-                    <span>{label}</span>
-                    <output>{settings[key].toFixed(step < 1 ? 2 : 0)}</output>
-                    <input
-                      type="range"
-                      min={min}
-                      max={max}
-                      step={step}
-                      value={settings[key]}
-                      disabled={isNight && key === 'intensity'}
-                      onChange={(event) => updateSetting(key, Number(event.target.value))}
-                    />
-                  </label>
-                ))}
-              </section>
-            ))}
-
-            <label className="lighting-color">
-              <span>Light colour</span>
-              <input
-                type="color"
-                value={settings.col}
-                onChange={(event) => updateSetting('col', event.target.value)}
-              />
-            </label>
-            <label className="lighting-guides">
-              <input
-                type="checkbox"
-                checked={settings.guides}
-                onChange={(event) => updateSetting('guides', event.target.checked)}
-              />
-              <span>Show crop guides</span>
-            </label>
-            <button type="button" className="lighting-panel__gust" onClick={() => gustRef.current()}>
-              Send a gust
-            </button>
-            <button type="button" className="lighting-panel__reset" onClick={resetSettings}>
-              Reset defaults
-            </button>
-            <div className="lighting-panel__copy-actions">
-              <button type="button" onClick={() => copySettings('desktop')}>
-                Copy desktop
-              </button>
-              <button type="button" onClick={() => copySettings('mobile')}>
-                Copy mobile
-              </button>
+      {profile === 'mobile' ? lightingCanvas : createPortal(lightingCanvas, document.body)}
+      {lightingDevMode && createPortal(
+        <aside
+          ref={panelRef}
+          className={`lighting-panel${collapsed ? ' is-collapsed' : ''}`}
+          style={panelPosition || undefined}
+          aria-label="Blinds and lighting controls"
+        >
+          <div className="lighting-panel__header">
+            <div
+              className="lighting-panel__drag"
+              onPointerDown={startPanelDrag}
+              onPointerMove={movePanel}
+              onPointerUp={() => { dragRef.current = null }}
+              onPointerCancel={() => { dragRef.current = null }}
+            >
+              <span aria-hidden="true">☀</span> Blinds &amp; Wind
             </div>
-            {copyStatus && <p className="lighting-panel__status" role="status">{copyStatus}</p>}
-            {graphicsError && <p className="lighting-panel__error" role="status">{graphicsError}</p>}
+            <button
+              type="button"
+              className="lighting-panel__icon-button"
+              aria-label={collapsed ? 'Expand lighting controls' : 'Collapse lighting controls'}
+              aria-expanded={!collapsed}
+              onClick={() => setCollapsed((value) => !value)}
+            >
+              {collapsed ? '+' : '−'}
+            </button>
+            <button
+              type="button"
+              className="lighting-panel__night"
+              aria-pressed={isNight}
+              onClick={onToggleNight}
+            >
+              {isNight ? 'Day' : 'Night'}
+            </button>
           </div>
-        )}
-      </aside>
+
+          {!collapsed && (
+            <div className="lighting-panel__body">
+              {GROUPS.map(({ title, settings: controls }) => (
+                <section className="lighting-panel__group" key={title}>
+                  <h2>{title}</h2>
+                  {controls.map(([key, label, min, max, step]) => (
+                    <label className="lighting-control" key={key}>
+                      <span>{label}</span>
+                      <output>{settings[key].toFixed(step < 1 ? 2 : 0)}</output>
+                      <input
+                        type="range"
+                        min={min}
+                        max={max}
+                        step={step}
+                        value={settings[key]}
+                        disabled={isNight && key === 'intensity'}
+                        onChange={(event) => updateSetting(key, Number(event.target.value))}
+                      />
+                    </label>
+                  ))}
+                </section>
+              ))}
+
+              <label className="lighting-color">
+                <span>Light colour</span>
+                <input
+                  type="color"
+                  value={settings.col}
+                  onChange={(event) => updateSetting('col', event.target.value)}
+                />
+              </label>
+              <label className="lighting-guides">
+                <input
+                  type="checkbox"
+                  checked={settings.guides}
+                  onChange={(event) => updateSetting('guides', event.target.checked)}
+                />
+                <span>Show crop guides</span>
+              </label>
+              <button type="button" className="lighting-panel__gust" onClick={() => gustRef.current()}>
+                Send a gust
+              </button>
+              <button type="button" className="lighting-panel__reset" onClick={resetSettings}>
+                Reset defaults
+              </button>
+              <div className="lighting-panel__copy-actions">
+                <button type="button" onClick={() => copySettings('desktop')}>
+                  Copy desktop
+                </button>
+                <button type="button" onClick={() => copySettings('mobile')}>
+                  Copy mobile
+                </button>
+              </div>
+              {copyStatus && <p className="lighting-panel__status" role="status">{copyStatus}</p>}
+              {graphicsError && <p className="lighting-panel__error" role="status">{graphicsError}</p>}
+            </div>
+          )}
+        </aside>,
+        document.body,
       )}
-    </>,
-    document.body,
+    </>
   )
 }
 

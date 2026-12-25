@@ -63,6 +63,15 @@ body[data-night='true'] {
   background-image: url('./assets/bgnight.png');
 }
 
+body[data-profile='mobile'] {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+html[data-profile='mobile'] {
+  overflow-x: hidden;
+}
+
 #root,
 #root * {
   -webkit-tap-highlight-color: transparent;
@@ -73,6 +82,7 @@ body[data-night='true'] {
 
 #root {
   position: relative;
+  z-index: 1;
   isolation: isolate;
   width: 1126px;
   max-width: 100%;
